@@ -1,0 +1,51 @@
+/* Minimal layout fixes (2026): loaded after Bootstrap so these rules win. */
+
+/* One typeface: the decorative font files were never committed, so headings fell back to Times */
+body, h1, h2, h3, h4, h5, h6, .mega-texto, .mensaje-encuenta {
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.mega-texto { font-weight: 700; letter-spacing: -1.5px; line-height: 1.05em; }
+
+/* Library: responsive grid, each card centered with its title right below it */
+#biblioteca .row.paddingtop10px {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px 16px;
+  margin-left: 0;
+  margin-right: 0;
+}
+#biblioteca .row.paddingtop10px > article {
+  width: auto;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 0;
+}
+#biblioteca .container300px-150px,
+#biblioteca .container150px { width: 100%; max-width: 300px; }
+#biblioteca .container300px-150px img {
+  object-fit: cover;
+  border-radius: 8px;
+}
+#biblioteca article h3 { font-size: 1.15rem; margin-top: 4px; }
+#biblioteca h4.row { margin-left: 0; margin-top: 18px; }
+
+/* Header and menus wrap instead of overflowing on small screens */
+.menu { flex-wrap: wrap; }
+#header-content { flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+
+@media (max-width: 768px) {
+  #main-header h1 { font-size: 1.5rem; }
+  .menu-main li a { padding: 10px 8px; font-size: 0.8rem; }
+  #main-banner figcaption { left: 5%; width: 90%; padding: 18px; }
+  .mega-texto { font-size: 32px; }
+  .row { flex-wrap: wrap; }
+  .row > .col { flex: 1 1 100%; }
+}
+
+img { max-width: 100%; }
+
+#biblioteca h4.row { display: block; width: 100%; max-width: none; margin-right: 0; padding: 0; }
+@media (max-width: 768px) {
+  #top .row { flex-wrap: nowrap; justify-content: center; }
+  #top .row > .col { flex: 0 1 auto; padding: 0 6px; }
+}
